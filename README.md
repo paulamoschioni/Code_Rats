@@ -1,69 +1,133 @@
-# CodeRats - Plataforma de apoio e motivação ao estudo de programação
+<p align="center">
+  <img src="docs/images/banner.png" alt="CodeRats: constância nos estudos de programação" width="100%">
+</p>
 
-## Informações gerais
+<p align="center">
+  <a href="https://coderats-pucminas.onrender.com"><img src="https://img.shields.io/badge/▶_Acessar_o_site-00FFFF?style=for-the-badge&logoColor=111827&labelColor=111827" alt="Acessar o site"></a>
+  <a href="https://youtu.be/JrrsWN8La54"><img src="https://img.shields.io/badge/Vídeo-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Vídeo"></a>
+  <a href="docs/README.md"><img src="https://img.shields.io/badge/Documentação-111827?style=for-the-badge&logo=readthedocs&logoColor=00FFFF" alt="Documentação"></a>
+</p>
 
-* **Disciplina:** TI II
-* **Ano/Semestre:** 2026/2
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white" alt="Bootstrap">
+  <img src="https://img.shields.io/badge/Chart.js-FF6384?style=flat-square&logo=chartdotjs&logoColor=white" alt="Chart.js">
+  <img src="https://img.shields.io/badge/JSON_Server-000000?style=flat-square&logo=json&logoColor=white" alt="JSON Server">
+  <img src="https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=black" alt="Render">
+</p>
 
-## Alunos integrantes da equipe
+<p align="center">
+  <b>Plataforma web gamificada que ajuda estudantes de TI a manter constância nos estudos de programação.</b><br>
+  Projeto da disciplina Trabalho Interdisciplinar II · Ciência da Computação · PUC Minas · 2026/2
+</p>
 
-* Paula Moschioni Infante Vieira
-* Laura Morgado Ferreira
-* Luana Vieira Sá Dantas
-* Luisa Antonella Delfino Reis
-* Matheus Nassif Salles Campolina
-* Matheus Silveira Dornas Oliveira
+---
 
+## 🐀 Sobre o projeto
 
-## Resumo
+Estudantes de TI e quem está começando a programar sentem falta de estímulo para estudar todos os dias. O **CodeRats** transforma essa rotina em algo visível e recompensador. Você registra suas sessões de estudo, acompanha sua evolução, desbloqueia conquistas e estuda junto com amigos e grupos, sem que a experiência vire uma competição individual agressiva.
 
-O projeto CodeRats nasceu a partir da constatação, feita pela equipe, de que estudantes de cursos de TI enfrentam falta de interesse e estímulo para estudar e programar em sua rotina diária. A proposta é uma plataforma web que ajuda esses estudantes a manter constância nos estudos, permitindo registrar sessões de estudo e conquistas, visualizar o próprio progresso de forma clara e se conectar com uma comunidade de colegas, sem transformar a experiência em uma competição individual agressiva.
+O projeto passou pelas fases de *Discovery* e *Design* (*Design Thinking*): pesquisa de campo com entrevistas, Matriz CSD, mapa de stakeholders, personas, proposta de valor, histórias de usuário e requisitos. Depois disso, foi implementado e publicado como aplicação web.
 
-O projeto passou pelas fases de *Discovery* e *Design* (*Design Thinking*), com pesquisas de campo, Matriz CSD, mapa de stakeholders, personas, proposta de valor, histórias de usuário e requisitos de software, e foi implementado como uma aplicação web funcional.
+##  Funcionalidades
 
-## Problema
+| | Funcionalidade | O que faz |
+|:-:|---|---|
+| 🔐 | **Cadastro e login** | Criação de conta e acesso à plataforma |
+| ⏱️ | **Sessões de estudo** | Registro de data, duração e projeto de cada sessão, com histórico |
+| 📈 | **Progresso** | Gráficos de evolução ao longo do tempo |
+| 🔥 | **Streak** | Sequência de dias consecutivos de estudo |
+| 🏆 | **Conquistas** | Medalhas por horas estudadas, streaks e participação na comunidade |
+| 👥 | **Amigos e grupos** | Pedidos de amizade, criação e configuração de grupos |
+| 🥇 | **Rankings** | Ranking global e ranking cooperativo dentro de cada grupo |
+| 💬 | **Reações** | Reações às atividades e conquistas de outros usuários |
+| 👤 | **Perfil** | Edição do próprio perfil e visualização do perfil de outros usuários |
 
-Falta de interesse/estímulo para estudar e programar vista na rotina de graduandos da área de TI e de aspirantes à programação, uma vez que estão desmotivados e desconcentrados.
+## Telas
 
-## Solução proposta
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/funcionalidades/sessoes.png" alt="Sessões de estudo"><p align="center"><b>Sessões de estudo</b></p></td>
+    <td width="50%"><img src="docs/images/funcionalidades/perfil.png" alt="Perfil"><p align="center"><b>Perfil</b></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/funcionalidades/ranking.png" alt="Ranking"><p align="center"><b>Ranking</b></p></td>
+    <td width="50%"><img src="docs/images/funcionalidades/social.png" alt="Social"><p align="center"><b>Social</b></p></td>
+  </tr>
+</table>
 
-O projeto é uma **aplicação web (plataforma)** de acompanhamento de estudos, com componentes de gamificação. Com base nos requisitos funcionais levantados, a solução deve permitir, entre outros pontos:
+<details>
+<summary><b>Ver mais telas</b></summary>
+<br>
 
-* Cadastro/login de usuário
-* Registro de sessões diárias de estudo/programação (data, duração, projeto associado)
-* Tela de progresso com gráficos/indicadores de evolução ao longo do tempo
-* Registro de conquistas pontuais (bug corrigido, compilação sem erro, funcionalidade concluída)
-* Feed com atividades e conquistas de outros usuários da comunidade com reações públicas
-* Cadastro e organização de múltiplos projetos pessoais
-* Acompanhamento de sequência de dias consecutivos de estudo (streak)
-* Ranking cooperativo entre usuários/grupos, sem expor desempenho individual de forma agressiva
-* Busca e visualização do perfil de outros usuários da plataforma
+| Cadastro | Grupo | Configurações de perfil |
+|:-:|:-:|:-:|
+| <img src="docs/images/funcionalidades/cadastro.png" alt="Cadastro"> | <img src="docs/images/funcionalidades/grupo.png" alt="Grupo"> | <img src="docs/images/funcionalidades/configperfil.png" alt="Configurações de perfil"> |
 
-## Arquitetura da solução
+| Pedidos de amizade | Conquistas | Reações |
+|:-:|:-:|:-:|
+| <img src="docs/images/funcionalidades/pedidos.png" alt="Pedidos de amizade"> | <img src="docs/images/funcionalidades/conquistas.png" alt="Conquistas" height="220"> | <img src="docs/images/funcionalidades/reacoes.png" alt="Reações" height="220"> |
 
-O processo de desenvolvimento utilizará HTML, CSS e JavaScript, além de componentes Bootstrap. O projeto final será publicado em um ambiente acessível publicamente na internet (provavelmente GitHub Pages), sendo responsivo para uso em celular. 
+</details>
 
-## Tecnologias utilizadas
+##  Como executar
 
-* **Linguagens:** HTML, CSS, JavaScript
-* **Frameworks/Bibliotecas:** Bootstrap
-* **Armazenamento de Dados/API:** JSON Server
-* **Ferramentas de Desenvolvimento e Design:** Git, GitHub Pages, VS Code, Miro, Figma
+**Online:** acesse [coderats-pucminas.onrender.com](https://coderats-pucminas.onrender.com).
 
-## Como executar
-
-Pré-requisito: [Node.js](https://nodejs.org/) 18 ou superior.
+**Localmente** (é preciso ter o [Node.js](https://nodejs.org/) 18 ou superior):
 
 ```bash
-cd codigo
+git clone https://github.com/paulamoschioni/Code_Rats.git
+cd Code_Rats/codigo
 npm install
 npm start
 ```
 
-Depois, acesse `http://localhost:3000` no navegador.
+Depois, abra `http://localhost:3000` no navegador.
 
-## Documentação
+> Os dados do banco (`codigo/db/db.json`) são fictícios e servem apenas para demonstração.
 
-* [Documentação completa do projeto](docs/README.md)
-* [Vídeo de apresentação](https://youtu.be/JrrsWN8La54)
-* [Apresentação em PDF](docs/files/apresentacaoCodeRats.pdf)
+##  Estrutura do repositório
+
+```plaintext
+Code_Rats/
+├── codigo/          # aplicação (front-end + JSON Server)
+│   ├── db/          # banco de dados JSON
+│   └── public/      # site: páginas, estilos, scripts e imagens
+└── docs/            # documentação, imagens e apresentação
+```
+
+Mais detalhes sobre o código estão em [codigo/README.md](codigo/README.md).
+
+##  Documentação
+
+- 📄 [Documentação completa](docs/README.md): contexto, personas, requisitos, wireframes, metodologia e estruturas de dados
+- 🎬 [Vídeo de apresentação](https://youtu.be/JrrsWN8La54)
+- 📑 [Slides da apresentação (PDF)](docs/files/apresentacaoCodeRats.pdf)
+
+## 👩‍💻 Equipe
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/images/equipe/paula.png" width="110" alt="Paula"><br><sub><b>Paula Moschioni<br>Infante Vieira</b></sub></td>
+    <td align="center"><img src="docs/images/equipe/laura.png" width="110" alt="Laura"><br><sub><b>Laura Morgado<br>Ferreira</b></sub></td>
+    <td align="center"><img src="docs/images/equipe/luana.png" width="110" alt="Luana"><br><sub><b>Luana Vieira<br>Sá Dantas</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/equipe/luisa.png" width="110" alt="Luisa"><br><sub><b>Luisa Antonella<br>Delfino Reis</b></sub></td>
+    <td align="center"><img src="docs/images/equipe/matheus-nassif.png" width="110" alt="Matheus Nassif"><br><sub><b>Matheus Nassif<br>Salles Campolina</b></sub></td>
+    <td align="center"><img src="docs/images/equipe/matheus-dornas.png" width="110" alt="Matheus Dornas"><br><sub><b>Matheus Silveira<br>Dornas Oliveira</b></sub></td>
+  </tr>
+</table>
+
+**Professores:** Hayala Nepomuceno Curto · João Paulo Carneiro Aramuni · Rommel Vieira Carneiro
+
+##  Licença
+
+Distribuído sob a licença [Creative Commons Attribution 4.0](LICENSE).
+
+<p align="center">
+  <sub>Feito com 🧀 e muito café pela equipe CodeRats · PUC Minas · 2026</sub>
+</p>
