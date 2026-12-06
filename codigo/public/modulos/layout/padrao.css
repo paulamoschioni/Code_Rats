@@ -1,0 +1,124 @@
+/* ==========================================================
+   CSS PADRÃO DO CODERATS
+   Baseado no visual do Ranking Global (ranking-global/ranking-global.css):
+   fundo azul-escuro, destaques em ciano e pódio ouro/prata/bronze.
+   Importe DEPOIS do layout.css e ANTES do css da sua página:
+   <link rel="stylesheet" href="../layout/padrao.css">
+   ========================================================== */
+
+/* --- VARIÁVEIS: use-as no css da sua página --- */
+:root {
+    --cr-fonte: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    --cr-fundo: #111827;          /* fundo da página */
+    --cr-fundo-escuro: #000000;   /* campos, botões, header e footer */
+    --cr-fundo-caixa: rgba(0, 255, 255, 0.05); /* fundo de caixas/cabeçalhos */
+    --cr-texto: #FFFFFF;
+    --cr-texto-suave: #94A3B8;
+
+    --cr-ciano: #00FFFF;          /* cor de destaque */
+    --cr-borda: 1px solid #94A3B8;
+    --cr-borda-ciano: 2px solid #00FFFF;
+    --cr-raio: 6px;
+    --cr-brilho: 0 0 10px rgba(0, 255, 255, 0.2);
+    --cr-brilho-forte: 0 0 15px rgba(0, 255, 255, 0.5);
+    --cr-hover: rgba(0, 255, 255, 0.08);
+
+    --cr-streak: #F56E00;
+    --cr-erro: #FF6B6B;
+    --cr-sucesso: #4ADE80;
+
+    --cr-ouro: #FFD700;
+    --cr-prata: #C0C0C0;
+    --cr-bronze: #CD7F32;
+}
+
+/* --- PÁGINA --- */
+body {
+    font-family: var(--cr-fonte);
+    background-color: var(--cr-fundo);
+    color: var(--cr-texto);
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* footer sempre no fim da página */
+#main-footer {
+    margin-top: auto;
+}
+
+/* --- TÍTULO PRINCIPAL --- */
+h1 {
+    color: var(--cr-ciano);
+    font-size: 2.5rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* --- CAIXA (card) --- */
+.cr-caixa {
+    background-color: var(--cr-fundo-caixa);
+    border: var(--cr-borda);
+    border-radius: var(--cr-raio);
+    padding: 20px;
+}
+
+/* --- BOTÃO --- */
+.cr-botao {
+    font-family: var(--cr-fonte);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--cr-texto);
+    background-color: var(--cr-fundo-escuro);
+    border: var(--cr-borda-ciano);
+    border-radius: var(--cr-raio);
+    padding: 8px 16px;
+    cursor: pointer;
+    box-shadow: var(--cr-brilho);
+    transition: all 0.2s ease-in-out;
+}
+
+.cr-botao:hover {
+    color: var(--cr-fundo);
+    background-color: var(--cr-ciano);
+    box-shadow: var(--cr-brilho-forte);
+}
+
+/* --- CAMPOS (input, select, textarea) --- */
+.cr-campo {
+    font-family: var(--cr-fonte);
+    font-size: 1rem;
+    color: var(--cr-texto);
+    background-color: var(--cr-fundo-escuro);
+    border: var(--cr-borda-ciano);
+    border-radius: var(--cr-raio);
+    padding: 8px 12px;
+    box-shadow: var(--cr-brilho);
+}
+
+.cr-campo:focus {
+    outline: none;
+    box-shadow: var(--cr-brilho-forte);
+}
+
+/* --- TABELA --- */
+.cr-tabela {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cr-tabela th,
+.cr-tabela td {
+    padding: 14px 20px;
+    text-align: center;
+    border: var(--cr-borda);
+}
+
+.cr-tabela th {
+    background-color: var(--cr-fundo-caixa);
+    color: var(--cr-ciano);
+    font-weight: 600;
+}

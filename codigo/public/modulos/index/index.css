@@ -1,0 +1,260 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #111827;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* --- CONTAINER CENTRAL --- */
+.home-wrapper {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- CARD PRINCIPAL --- */
+.home-card {
+    width: 100%;
+    background-color: #000000;
+    border: 2px solid #00FFFF;
+    border-radius: 16px;
+    padding: 55px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+}
+
+/* --- LOGO --- */
+.logo-container {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 2px solid #00FFFF;
+    background-color: #111827;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 24px;
+    box-shadow: 0 0 18px rgba(0, 255, 255, 0.45);
+    transition: transform 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
+}
+
+.logo-container:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.75);
+}
+
+.home-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- TÍTULO --- */
+.home-title {
+    color: #00FFFF;
+    font-size: 2.6rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+    text-shadow: 0 0 12px rgba(0, 255, 255, 0.6), 0 0 24px rgba(0, 255, 255, 0.35);
+}
+
+/* --- BOTÕES --- */
+.home-actions {
+    width: 100%;
+    max-width: 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.btn-neon {
+    display: block;
+    width: 100%;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Botão Cadastrar */
+.btn-primary-neon {
+    background-color: #00FFFF;
+    color: #111827;
+    border: 2px solid #00FFFF;
+    box-shadow: 0 0 14px rgba(0, 255, 255, 0.35);
+}
+
+.btn-primary-neon:hover {
+    background-color: transparent;
+    color: #00FFFF;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.75);
+}
+
+/* Botão Login */
+.btn-secondary-neon {
+    background-color: transparent;
+    color: #00FFFF;
+    border: 2px solid #00FFFF;
+}
+
+.btn-secondary-neon:hover {
+    background-color: rgba(0, 255, 255, 0.12);
+    color: #FFFFFF;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.45);
+}
+
+/* ==========================================
+   ESTILOS DO MODAL DE CADASTRO (#loginModal)
+   ========================================== */
+.modal-content {
+    background-color: #000000 !important;
+    color: #FFFFFF !important;
+    border: 2px solid #00FFFF !important;
+    border-radius: 12px !important;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+}
+
+.modal-header {
+    background-color: #000000 !important;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.3) !important;
+}
+
+.modal-title {
+    color: #00FFFF !important;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
+}
+
+.modal-body {
+    background-color: #000000 !important;
+    padding: 1.5rem;
+}
+
+.modal-footer {
+    background-color: #000000 !important;
+    border-top: 1px solid rgba(0, 255, 255, 0.3) !important;
+}
+
+/* --- INPUTS COM FORM-FLOATING --- */
+.form-floating > .form-control {
+    background-color: #111827 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #94A3B8 !important;
+    border-radius: 8px;
+    transition: all 0.2s ease-in-out;
+}
+
+.form-floating > .form-control:focus {
+    background-color: #111827 !important;
+    color: #FFFFFF !important;
+    border-color: #00FFFF !important;
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.45) !important;
+}
+
+.form-floating > label {
+    color: #94A3B8 !important;
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+    color: #00FFFF !important;
+    font-weight: 600;
+}
+
+.form-floating > .form-control:focus ~ label::after,
+.form-floating > .form-control:not(:placeholder-shown) ~ label::after {
+    background-color: #111827 !important;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #FFFFFF !important;
+    -webkit-box-shadow: 0 0 0px 1000px #111827 inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* --- ASTERISCO DE CAMPO OBRIGATÓRIO --- */
+.asterisco-obrigatorio {
+    color: #00FFFF;
+    font-weight: bold;
+    margin-left: 2px;
+    text-shadow: 0 0 6px rgba(0, 255, 255, 0.7);
+}
+
+/* --- BOTÕES DO MODAL (SALVAR E CANCELAR) --- */
+.modal-footer .btn-login {
+    background-color: #00FFFF !important;
+    border: 2px solid #00FFFF !important;
+    color: #111827 !important;
+    font-weight: bold !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.35);
+    transition: all 0.2s ease-in-out;
+}
+
+.modal-footer .btn-login:hover {
+    background-color: transparent !important;
+    border-color: #00FFFF !important;
+    color: #00FFFF !important;
+    box-shadow: 0 0 18px rgba(0, 255, 255, 0.7);
+}
+
+.modal-footer .btn-secondary {
+    background-color: transparent !important;
+    border: 1px solid #94A3B8 !important;
+    color: #94A3B8 !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 0.2s ease-in-out;
+}
+
+.modal-footer .btn-secondary:hover {
+    border-color: #00FFFF !important;
+    color: #FFFFFF !important;
+    background-color: rgba(148, 163, 184, 0.15) !important;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+   ========================================== */
+@media (max-width: 480px) {
+    .home-card {
+        padding: 40px 25px;
+    }
+
+    .logo-container {
+        width: 100px;
+        height: 100px;
+    }
+
+    .home-title {
+        font-size: 2.1rem;
+    }
+}

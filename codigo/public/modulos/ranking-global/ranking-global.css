@@ -1,0 +1,242 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #111827;
+    color: #FFFFFF;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --- HEADER E FOOTER PADRÃO (layout.css) --- */
+#main-header,
+#main-footer {
+    width: 100%;
+}
+
+/* --- CONTEÚDO PRINCIPAL --- */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 100%;
+    padding: 40px 40px;
+    text-align: center;
+}
+
+h1 {
+    color: #00FFFF;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.timer {
+    color: #00FFFF;
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    font-weight: 600;
+}
+
+/* --- FILTRO: HORAS PROGRAMADAS/STREAK --- */
+.filter-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0 35px 0;
+    padding: 10px;
+}
+
+.filter-container label {
+    color: #00FFFF;
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.filter-container select {
+    background-color: #000000;
+    color: #FFFFFF;
+    border: 2px solid #00FFFF;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+    transition: all 0.2s ease-in-out;
+}
+
+.filter-container select:hover, 
+.filter-container select:focus {
+    background-color: #111827;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+/* --- TABELA DE RANKING --- */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    padding: 0 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+th, td {
+    padding: 14px 20px;
+    text-align: center;
+    border: 1px solid #94A3B8;
+    font-size: 1rem;
+}
+
+th {
+    background-color: rgba(0, 255, 255, 0.05);
+    color: #00FFFF;
+    font-weight: 600;
+    padding: 25px 20px;
+}
+
+#ranking-table thead tr.cabecalho-hover th {
+    background-color: rgba(0, 255, 255, 1) !important;
+    color: #111827 !important;
+}
+
+td {
+    color: #FFFFFF;
+}
+
+#ranking-table tbody tr.linha-hover td {
+    background-color: rgba(0, 255, 255, 1) !important;
+    color: #111827 !important;
+}
+
+#ranking-table tbody tr.linha-visual-hover td {
+    background-color: rgba(0, 255, 255, 1) !important;
+    color: #111827 !important;
+}
+
+#ranking-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.box-usuario {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.avatar-ranking {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #00FFFF;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+}
+
+/* --- PÓDIO - TOP 3 --- */
+#ranking-table tbody tr:nth-child(1) {
+    background-color: #1a1e24
+}
+#ranking-table tbody tr:nth-child(1) td {
+    border-top: 1px solid #FFD700 !important;
+    border-bottom: 1px solid #FFD700 !important;
+    box-shadow: inset 0 0 10px rgba(255, 215, 0, 0.15);
+}
+#ranking-table tbody tr:nth-child(1) td:first-child {
+    color: #FFD700 !important; 
+    font-weight: bold;
+    font-size: 1.2rem;
+    text-shadow: 0 0 12px #FFD700; 
+}
+#ranking-table tbody tr:nth-child(1) .avatar-ranking {
+    border-color: #FFD700 !important; 
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+}
+
+#ranking-table tbody tr:nth-child(2) {
+    background-color: #151a22 !important;
+}
+#ranking-table tbody tr:nth-child(2) td {
+    border-top: 1px solid #C0C0C0 !important;
+    border-bottom: 1px solid #C0C0C0 !important;
+    box-shadow: inset 0 0 10px rgba(192, 192, 192, 0.1);
+}
+#ranking-table tbody tr:nth-child(2) td:first-child {
+    color: #C0C0C0 !important; 
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-shadow: 0 0 10px #C0C0C0; 
+}
+#ranking-table tbody tr:nth-child(2) .avatar-ranking {
+    border-color: #C0C0C0 !important; 
+    box-shadow: 0 0 8px rgba(192, 192, 192, 0.5);
+}
+
+#ranking-table tbody tr:nth-child(3) {
+    background-color: #161821 !important;
+}
+#ranking-table tbody tr:nth-child(3) td {
+    border-top: 1px solid #CD7F32 !important;
+    border-bottom: 1px solid #CD7F32 !important;
+    box-shadow: inset 0 0 10px rgba(205, 127, 50, 0.1);
+}
+#ranking-table tbody tr:nth-child(3) td:first-child {
+    color: #CD7F32 !important; 
+    font-weight: bold;
+    text-shadow: 0 0 8px #CD7F32; 
+}
+#ranking-table tbody tr:nth-child(3) .avatar-ranking {
+    border-color: #CD7F32 !important; 
+    box-shadow: 0 0 6px rgba(205, 127, 50, 0.4);
+}
+
+.table-streak {
+    color: #F56E00;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.table-streak.streak-inativo {
+    color: #64748B !important;
+    filter: grayscale(100%);
+    opacity: 0.5;
+}
+
+/* --- FOOTER --- */
+
+/* ==========================================
+   RESPONSIVIDADE (MEDIA QUERIES)
+   ========================================== */
+@media (max-width: 768px) {
+    main {
+        padding: 20px 15px;
+    }
+    h1 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    th, td {
+        padding: 10px 8px;
+        font-size: 0.9rem;
+    }
+}

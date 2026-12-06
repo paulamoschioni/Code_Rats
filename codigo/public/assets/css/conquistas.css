@@ -1,0 +1,51 @@
+.conquista {
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  border: 2px solid transparent;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.conquista:hover {
+  transform: scale(1.05);
+}
+
+.conquista.selecionada {
+  border-color: #0de1f0;
+}
+
+#conquistas {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+#conquistas .conquista img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+#conquistas .grid-aviso {
+  grid-column: 1 / -1;
+}
+
+#conquistas .conquista {
+  width: 100%;
+  min-width: 0;
+}
+
+#conquista section .container {
+  padding: 0 !important;
+}
+
+#conquistas {
+  margin-top: 0;
+}
+
+#conquistas .conquista {
+  padding: 0;
+}

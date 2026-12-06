@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking grupo</title>
+    <!--bootstrap (antes do rankingG.css, para o nosso CSS ter prioridade)-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="../layout/layout.css">
+    <link rel="stylesheet" href="../layout/padrao.css">
+    <link rel="stylesheet" href="rankingG.css">
+</head>
+<body>
+    <header id="main-header"></header>
+    <!--icone para link ate configurações do grupo-->
+    <a hidden id="btn-config" href="">
+    <img src="../../assets/images/icones/engrenagempic.png" alt="Configurações do grupo">
+</a>
+    <div id="header-padrao"></div>
+
+    <!-- ===== INÍCIO DO TRECHO TEMPORÁRIO (MODO DEMONSTRAÇÃO) ===== -->
+    <!-- seleciona uma data que tem posts no banco, para mostrar o feed e a tabela funcionando -->
+    <select id="select-data">
+        <option value="">Selecione uma data</option>
+    </select>
+    <!-- ===== FIM DO TRECHO TEMPORÁRIO ===== -->
+
+    <h1>RANKING DO GRUPO: <span id="nome-grupo"></span></h1>
+    
+    <!--linha de informações: liderança . membros . tempo total-->
+    <div class="info-grupo">
+        <h2>Liderança: <span id="lider-grupo"></span></h2>
+        <h2>. <span id="qtd-membros"></span> membros</h2>
+        <h2 id="bloco-tempo">. Tempo total do grupo: <span id="tempo-total">00:00:00</span></h2>
+    </div>
+    <div class="filter-container">
+        <label for="sort-ranking">Ordenar ranking por:</label>
+        <select id="sort-ranking">
+            <option value="none">-</option>
+            <option value="horas">Horas programadas</option>
+            <option value="streak">Streak</option>
+        </select>
+    </div>
+
+    <!--caixa que segura o feed (esquerda) e a tabela (direita) lado a lado-->
+    <main class="conteudo">
+
+    <!--Inicio da tabela(parte direita)-->
+    <div class="ranking-scroll">
+        <!--ATENCAO: a barra lateral é só no css-->
+    <table>
+        <thead>
+            <tr>
+                <th>Posição</th>
+                <th>Usuário</th>
+                <th id="titulo-criterio"></th>
+                <th>Reações</th>
+            </tr>
+        </thead>
+        <tbody id="ranking-linhas"></tbody>
+    </table>
+    </div>
+
+
+    <!--Inicio do feed (parte esquerda)-->
+    <div id="feed">
+    <p id="feed-vazio">Ninguém postou hoje ainda</p>
+
+    <div id="card-post">
+        <!-- topo: foto + infos -->
+        <div class="card-topo">
+            <img id="post-foto" src="../../assets/images/avatars/pfp1.png" alt="Foto do usuário">
+            <div>
+                <p id="post-nome">User_exemplo</p>
+                <p id="post-criterio">00:00:00</p>
+                <p id="post-descricao">Problema: descrição do problema</p>
+            </div>
+        </div>
+
+        <!-- parte de baixo: reações + código -->
+        <div class="card-codigo">
+            <div id="post-reacoes">
+        <button data-tipo="curtir">❤️ <span id="qtd-curtir">0</span></button>
+        <button data-tipo="aplauso">👏 <span id="qtd-aplauso">0</span></button>
+        <button data-tipo="fogo">🔥 <span id="qtd-fogo">0</span></button>
+        <button data-tipo="foguete">🚀 <span id="qtd-foguete">0</span></button>
+</div>
+            <pre id="post-codigo">// sem código</pre>
+        </div>
+    </div>
+
+    <div class="setas">
+        <button id="seta-esq">←</button>
+        <button id="seta-dir">→</button>
+    </div>
+</div>
+
+    </main>
+    <footer id="main-footer"></footer>
+
+
+
+
+
+    <script src="../../assets/js/regras.js"></script>
+    <script src = "rankingG.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="../layout/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+/* fundo, fonte, cor do texto e h1 vêm do ../layout/padrao.css */
+body {
+    padding: 20px 40px;
+}
+
+/* header e footer padrão ocupam a largura toda, ignorando o padding do body */
+#main-header {
+    margin: -20px -40px 20px;
+}
+
+#main-footer {
+    margin: auto -40px -20px; /* margin-top: auto empurra o footer pro fim da página */
+    padding-top: 20px;
+}
+
+/* botao de configuracoes */
+/* align-self: o layout.css deixa o body em flex-column, sem isso o elemento estica */
+#btn-config,
+#select-data {
+    align-self: flex-start;
+}
+
+#btn-config {
+    display: inline-block;
+    background-color: var(--cr-fundo-escuro);
+    border: var(--cr-borda-ciano);
+    border-radius: var(--cr-raio);
+    padding: 4px;
+    box-shadow: var(--cr-brilho);
+    transition: box-shadow 0.2s;
+}
+
+#btn-config:hover {
+    box-shadow: var(--cr-brilho-forte);
+}
+
+#btn-config img {
+    width: 28px;
+    height: 28px;
+    display: block;
+    object-fit: contain;
+}
+
+#select-data {
+    font-family: var(--cr-fonte);
+    color: var(--cr-texto);
+    background-color: var(--cr-fundo-escuro);
+    border: var(--cr-borda-ciano);
+    border-radius: var(--cr-raio);
+    padding: 4px 8px;
+    margin-top: 8px;
+}
+
+/*titulo e info gerais */
+h1 {
+    font-size: 2rem;
+}
+
+.info-grupo {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.info-grupo h2 {
+    font-size: 1rem;
+    font-weight: normal;
+    color: var(--cr-texto-suave);
+    margin: 0;
+}
+
+.info-grupo h2 span {
+    color: var(--cr-texto);
+}
+
+#tempo-total {
+    color: var(--cr-ciano) !important;
+    font-weight: 600;
+}
+
+/*caixa feed*/
+.conteudo {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+/* feed (esquerda) */
+#feed {
+    order: 1;
+    width: 320px;
+    background-color: var(--cr-fundo-caixa);
+    border: var(--cr-borda);
+    border-radius: var(--cr-raio);
+    padding: 16px;
+}
+
+#feed-vazio {
+    color: var(--cr-texto-suave);
+    margin: 0;
+}
+
+.card-topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.card-topo p {
+    margin: 2px 0;
+}
+
+#post-foto {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: var(--cr-borda-ciano);
+    box-shadow: var(--cr-brilho);
+}
+
+#post-nome {
+    font-weight: 600;
+}
+
+#post-criterio {
+    color: var(--cr-ciano);
+}
+
+#post-descricao {
+    font-size: 12px;
+    color: var(--cr-texto-suave);
+}
+
+.card-codigo {
+    border: var(--cr-borda);
+    border-radius: var(--cr-raio);
+    overflow: hidden;
+}
+
+#post-reacoes {
+    display: flex;
+    justify-content: space-around;
+    border-bottom: var(--cr-borda);
+    padding: 4px;
+}
+
+#post-reacoes button {
+    border: none;
+    background: none;
+    color: var(--cr-texto);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px 10px;
+    border-radius: var(--cr-raio);
+    transition: background-color 0.2s;
+}
+
+/* destaque ao passar o mouse */
+#post-reacoes button:hover {
+    background-color: var(--cr-hover);
+}
+
+/* reação selecionada pelo usuário */
+#post-reacoes button.selecionada {
+    background-color: rgba(0, 255, 255, 0.2);
+    color: var(--cr-ciano);
+    font-weight: bold;
+}
+
+#post-codigo {
+    margin: 0;
+    padding: 12px;
+    height: 220px;
+    overflow: auto;
+    background-color: var(--cr-fundo-escuro);
+    color: var(--cr-texto);
+    font-size: 13px;
+    white-space: pre-wrap;
+}
+
+.setas {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 10px;
+}
+
+.setas button {
+    color: var(--cr-texto);
+    background-color: var(--cr-fundo-escuro);
+    border: var(--cr-borda-ciano);
+    border-radius: var(--cr-raio);
+    padding: 4px 12px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.setas button:hover {
+    color: var(--cr-fundo);
+    background-color: var(--cr-ciano);
+}
+
+/* tabela do ranking (direita), igual à do ranking global */
+.ranking-scroll {
+    order: 2;
+    flex: 1;
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 14px 20px;
+    text-align: center;
+    border: var(--cr-borda);
+}
+
+th {
+    color: var(--cr-ciano);
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    background-color: #0f2633; /* versão opaca do fundo ciano, para a rolagem não aparecer por trás */
+}
+
+td a {
+    color: var(--cr-texto);
+    text-decoration: none;
+}
+
+/* cores das posições: ouro, prata e bronze (com brilho, como no ranking global) */
+.posicao-1 { color: var(--cr-ouro);   font-weight: bold; font-size: 1.2rem; text-shadow: 0 0 12px var(--cr-ouro); }
+.posicao-2 { color: var(--cr-prata);  font-weight: bold; font-size: 1.1rem; text-shadow: 0 0 10px var(--cr-prata); }
+.posicao-3 { color: var(--cr-bronze); font-weight: bold; text-shadow: 0 0 8px var(--cr-bronze); }
+
+.caixa-reacoes {
+    display: inline-block;
+    min-width: 70px;
+    border: var(--cr-borda);
+    border-radius: var(--cr-raio);
+    padding: 2px 8px;
+}
+.filter-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px; /* separa o filtro do "Tempo total do grupo" */
+    margin-top: 0;
+}
+
+/* rótulo com o mesmo tom das outras informações da linha */
+.filter-container label {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: normal;
+    color: var(--cr-texto-suave);
+}
+
+.filter-container select {
+    min-width: 11rem;
+    padding: 4px 34px 4px 12px;
+    font-family: var(--cr-fonte);
+    font-size: 1rem;
+    color: var(--cr-texto);
+    background-color: var(--cr-fundo-escuro);
+    /* seta própria em ciano no lugar da seta padrão do navegador */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%2300FFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    border: var(--cr-borda-ciano);
+    border-radius: var(--cr-raio);
+    box-shadow: var(--cr-brilho);
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+}
+
+.filter-container select:hover,
+.filter-container select:focus {
+    outline: none;
+    box-shadow: var(--cr-brilho-forte);
+}
+
+.filter-container select:focus-visible {
+    outline: 2px dashed var(--cr-texto);
+    outline-offset: 3px;
+}
+
+.filter-container select option {
+    color: var(--cr-texto);
+    background-color: var(--cr-fundo-caixa);
+}
+
+/* telas estreitas: o filtro ocupa uma linha própria, centralizado */
+@media (max-width: 900px) {
+    .filter-container {
+        flex-basis: 100%;
+        justify-content: center;
+        margin-left: 0;
+    }
+}
+

@@ -1,0 +1,165 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #111827 !important;
+    color: #FFFFFF !important;
+}
+
+/* --- CONTAINER PRINCIPAL --- */
+.login-wrapper {
+    width: 100%;
+    max-width: 440px;
+    margin: 2rem auto;
+    padding: 0 15px;
+}
+
+/* --- LINK VOLTAR PARA A HOME --- */
+.voltar-home {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    color: #00FFFF !important;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease-in-out;
+}
+
+.voltar-home:hover {
+    color: #FFFFFF !important;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+    transform: translateX(-4px);
+}
+
+/* --- CARD DE LOGIN --- */
+.login-card {
+    background-color: #000000 !important;
+    border: 2px solid #00FFFF !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.2) !important;
+}
+
+.login-card .card-header {
+    background-color: #000000 !important;
+    color: #00FFFF !important;
+    text-align: center;
+    padding: 2rem 1.5rem 1.5rem;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.3) !important;
+}
+
+/* --- LOGO NO CARD DE LOGIN --- */
+.login-card .card-header .logo-login {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.65));
+    transition: transform 0.2s ease-in-out;
+}
+
+.login-card .card-header .bi {
+    font-size: 2.8rem;
+    color: #00FFFF;
+    text-shadow: 0 0 12px rgba(0, 255, 255, 0.7);
+}
+
+.login-card .card-header .logo-login:hover {
+    transform: scale(1.05);
+}
+
+.login-card .card-header h3 {
+    color: #00FFFF;
+    font-size: 1.4rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.login-card .card-body {
+    background-color: #000000;
+    padding: 2rem 1.5rem;
+}
+
+/* --- INPUTS COM FORM-FLOATING DO BOOTSTRAP --- */
+.form-floating>.form-control {
+    background-color: #111827 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #94A3B8 !important;
+    border-radius: 8px;
+    transition: all 0.2s ease-in-out;
+}
+
+.form-floating>.form-control:focus {
+    background-color: #111827 !important;
+    color: #FFFFFF !important;
+    border-color: #00FFFF !important;
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.45) !important;
+}
+
+.form-floating>label {
+    color: #94A3B8 !important;
+}
+
+.form-floating>.form-control:focus~label,
+.form-floating>.form-control:not(:placeholder-shown)~label {
+    color: #00FFFF !important;
+    font-weight: 600;
+}
+
+.form-floating>.form-control:focus~label::after,
+.form-floating>.form-control:not(:placeholder-shown)~label::after {
+    background-color: #111827 !important;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #FFFFFF !important;
+    -webkit-box-shadow: 0 0 0px 1000px #111827 inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* --- BOTÃO DE LOGIN --- */
+.btn-login {
+    background-color: #00FFFF !important;
+    border: 2px solid #00FFFF !important;
+    color: #111827 !important;
+    font-weight: bold !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.35);
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-login:hover {
+    background-color: transparent !important;
+    border-color: #00FFFF !important;
+    color: #00FFFF !important;
+    box-shadow: 0 0 18px rgba(0, 255, 255, 0.7);
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+   ========================================== */
+@media (max-width: 480px) {
+    .login-card .card-header h3 {
+        font-size: 1.2rem;
+    }
+
+    .login-card .card-body {
+        padding: 1.5rem 1.2rem;
+    }
+}

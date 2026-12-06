@@ -1,0 +1,81 @@
+:root {
+  --bs-body-font-family: Arial, Helvetica, sans-serif;
+  --bs-body-color: #000;
+  --bs-border-color: #000;
+}
+
+.calendario {
+  max-width: 420px;
+  border: var(--cr-borda) !important;
+  border-radius: var(--cr-raio) !important;
+}
+
+.calendario .titulo-mes {
+  color: var(--cr-ciano);
+  font-size: 1.2rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.calendario .botao-mes-anterior,
+.calendario .botao-mes-proximo {
+  width: 3rem;
+  min-height: 0;
+  padding: 0.4rem 0;
+}
+
+.calendario .btn {
+  --bs-btn-hover-border-color: var(--cr-ciano);
+}
+
+.calendario .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--cr-texto);
+}
+
+.calendario .table th {
+  color: var(--cr-ciano);
+  font-weight: 600;
+}
+
+.calendario .text-body-tertiary {
+  color: var(--cr-texto-suave) !important;
+  opacity: 0.5;
+}
+
+.calendario .mensagem-calendario-erro {
+  color: var(--cr-erro);
+}
+
+.dia {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0 auto;
+  border: 2px solid transparent;
+  border-radius: 50%;
+}
+
+.dia-hoje {
+  border-color: var(--cr-ciano);
+  box-shadow: var(--cr-brilho);
+}
+
+.ponto-sessao {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background-color: #0d6efd;
+}
+
+.form-select:focus {
+  border-color: #000;
+  box-shadow: 0 0 0 0.2rem rgba(0, 0, 0, 0.25);
+}

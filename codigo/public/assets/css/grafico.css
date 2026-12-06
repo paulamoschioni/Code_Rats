@@ -1,0 +1,38 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    padding: 0 24px;
+}
+
+.logo-centralizada {
+    font-size: 1.4rem;
+    font-weight: bold;
+    padding-top: 12px;
+}
+
+h1 {
+    font-size: 2.2rem;
+}
+
+label {
+    font-size: 1.1rem;
+    margin-right: 8px;
+}
+
+/*#seletorUsuario {
+    font-size: 1.1rem;
+    padding: 6px 10px;
+    border-radius: 8px;
+}*/
+
+#totalHoras {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.container-grafico {
+    position: relative;
+    max-width: 900px;
+    height: 450px;
+}

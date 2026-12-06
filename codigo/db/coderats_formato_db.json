@@ -1,0 +1,190 @@
+{
+  "tabelas": {
+    "usuarios": {
+      "campos": {
+        "id": "INTEGER NOT NULL",
+        "nome_usuario": "VARCHAR(30) NOT NULL",
+        "nome_exibicao": "VARCHAR(30) NOT NULL",
+        "email": "VARCHAR(255)",
+        "senha": "VARCHAR(255) NOT NULL",
+        "foto": "VARCHAR(255) NOT NULL",
+        "streak": "INTEGER NOT NULL DEFAULT 0",
+        "streak_ativo": "BOOLEAN NOT NULL DEFAULT FALSE",
+        "ultimo_post": "DATE",
+        "total_horas_programadas": "DECIMAL(7,2) NOT NULL DEFAULT 0",
+        "horas_temporada": "DECIMAL(7,2) NOT NULL DEFAULT 0",
+        "data_cadastro": "DATE NOT NULL",
+        "bio": "VARCHAR(255)",
+        "github": "VARCHAR(255)",
+        "localizacao": "VARCHAR(50)",
+        "linguagens_interesse": "VARCHAR(30)[] NOT NULL DEFAULT '{}'",
+        "posts_primeiro": "BOOLEAN NOT NULL DEFAULT FALSE",
+        "posts_dez": "BOOLEAN NOT NULL DEFAULT FALSE",
+        "posts_tres_dia": "BOOLEAN NOT NULL DEFAULT FALSE",
+        "streak_sete": "BOOLEAN NOT NULL DEFAULT FALSE",
+        "streak_trinta": "BOOLEAN NOT NULL DEFAULT FALSE",
+        "horas_dez": "BOOLEAN NOT NULL DEFAULT FALSE",
+        "horas_vintecinco": "BOOLEAN NOT NULL DEFAULT FALSE",
+        "horas_cinquenta": "BOOLEAN NOT NULL DEFAULT FALSE"
+      },
+      "chave_primaria": [
+        "id"
+      ],
+      "chaves_estrangeiras": [],
+      "restricoes": [
+        "UNIQUE(nome_usuario)",
+        "CHECK streak >= 0",
+        "CHECK total_horas_programadas >= 0",
+        "CHECK horas_temporada >= 0 AND horas_temporada <= total_horas_programadas",
+        "CHECK streak_ativo = FALSE OR streak > 0",
+        "CHECK streak_ativo = FALSE OR ultimo_post IS NOT NULL"
+      ]
+    },
+    "sessoes_estudo": {
+      "campos": {
+        "id": "INTEGER NOT NULL",
+        "id_usuario": "INTEGER NOT NULL",
+        "data": "DATE NOT NULL",
+        "duracao_minutos": "INTEGER NOT NULL",
+        "linguagem": "VARCHAR(30) NOT NULL",
+        "descricao": "VARCHAR(255)",
+        "trecho_codigo": "TEXT"
+      },
+      "chave_primaria": [
+        "id"
+      ],
+      "chaves_estrangeiras": [
+        "id_usuario -> usuarios.id"
+      ],
+      "restricoes": [
+        "CHECK duracao_minutos > 0"
+      ]
+    },
+    "reacoes": {
+      "campos": {
+        "id": "INTEGER NOT NULL",
+        "id_usuario": "INTEGER NOT NULL",
+        "id_sessao": "INTEGER NOT NULL",
+        "tipo": "VARCHAR(20) NOT NULL",
+        "data_reacao": "DATE NOT NULL"
+      },
+      "chave_primaria": [
+        "id"
+      ],
+      "chaves_estrangeiras": [
+        "id_usuario -> usuarios.id",
+        "id_sessao -> sessoes_estudo.id"
+      ],
+      "restricoes": [
+        "CHECK tipo IN (curtir, aplauso, fogo, foguete)",
+        "UNIQUE(id_usuario, id_sessao)"
+      ]
+    },
+    "pedidos_amizade": {
+      "campos": {
+        "id": "INTEGER NOT NULL",
+        "id_remetente": "INTEGER NOT NULL",
+        "id_destinatario": "INTEGER NOT NULL",
+        "status": "VARCHAR(10) NOT NULL DEFAULT pendente"
+      },
+      "chave_primaria": [
+        "id"
+      ],
+      "chaves_estrangeiras": [
+        "id_remetente -> usuarios.id",
+        "id_destinatario -> usuarios.id"
+      ],
+      "restricoes": [
+        "CHECK status IN (pendente, aceito, recusado)",
+        "CHECK id_remetente <> id_destinatario",
+        "UNIQUE(id_remetente, id_destinatario)"
+      ]
+    },
+    "grupos": {
+      "campos": {
+        "id": "INTEGER NOT NULL",
+        "nome": "VARCHAR(60) NOT NULL",
+        "id_lider": "INTEGER NOT NULL",
+        "data_criacao": "DATE NOT NULL",
+        "duracao_dias": "INTEGER NOT NULL"
+      },
+      "chave_primaria": [
+        "id"
+      ],
+      "chaves_estrangeiras": [
+        "id_lider -> usuarios.id"
+      ],
+      "restricoes": [
+        "UNIQUE(nome)",
+        "CHECK duracao_dias > 0"
+      ]
+    },
+    "membros_grupo": {
+      "campos": {
+        "id_grupo": "INTEGER NOT NULL",
+        "id_usuario": "INTEGER NOT NULL",
+        "data_entrada": "DATE NOT NULL",
+        "horas_programadas": "DECIMAL(7,2) NOT NULL DEFAULT 0"
+      },
+      "chave_primaria": [
+        "id_grupo",
+        "id_usuario"
+      ],
+      "chaves_estrangeiras": [
+        "id_grupo -> grupos.id",
+        "id_usuario -> usuarios.id"
+      ],
+      "restricoes": [
+        "CHECK horas_programadas >= 0"
+      ]
+    },
+    "temporadas": {
+      "campos": {
+        "id": "INTEGER NOT NULL",
+        "data_inicio": "DATE NOT NULL",
+        "data_encerramento": "DATE NOT NULL"
+      },
+      "chave_primaria": [
+        "id"
+      ],
+      "chaves_estrangeiras": [],
+      "restricoes": [
+        "CHECK data_encerramento > data_inicio"
+      ]
+    },
+    "ranking_global": {
+      "campos": {
+        "id": "INTEGER NOT NULL",
+        "id_temporada": "INTEGER NOT NULL",
+        "id_usuario": "INTEGER NOT NULL"
+      },
+      "chave_primaria": [
+        "id"
+      ],
+      "chaves_estrangeiras": [
+        "id_temporada -> temporadas.id",
+        "id_usuario -> usuarios.id"
+      ],
+      "restricoes": [
+        "UNIQUE(id_temporada, id_usuario)"
+      ]
+    },
+    "ranking_grupo": {
+      "campos": {
+        "id": "INTEGER NOT NULL",
+        "id_grupo": "INTEGER NOT NULL",
+        "id_usuario": "INTEGER NOT NULL"
+      },
+      "chave_primaria": [
+        "id"
+      ],
+      "chaves_estrangeiras": [
+        "id_grupo -> grupos.id",
+        "id_usuario -> usuarios.id"
+      ],
+      "restricoes": [
+        "UNIQUE(id_grupo, id_usuario)"
+      ]
+    }
+  }
+}

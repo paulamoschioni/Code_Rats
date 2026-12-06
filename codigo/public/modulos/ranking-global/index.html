@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeRats - Ranking Global</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="../layout/layout.css">
+    <link rel="stylesheet" href="../layout/padrao.css">
+    <link rel="stylesheet" href="ranking-global.css">
+</head>
+<body>
+
+    <header id="main-header"></header>
+
+    <main>
+        <h1></h1>
+        <div class="timer" id="countdown-timer"></div>
+
+        <div class="filter-container">
+            <label for="sort-ranking">Ordenar ranking por:</label>
+            <select id="sort-ranking">
+                <option value="horas">Horas programadas</option>
+                <option value="streak">Streak</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table id="ranking-table">
+                <thead>
+                    <tr>
+                        <th>Posição</th>
+                        <th>Rats</th>
+                        <th id="th-horas">Horas programadas</th>
+                        <th id="th-streak">Streak</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer id="main-footer"></footer>
+<script src="../../assets/js/regras.js"></script>
+<script src="ranking-global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="../layout/layout.js"></script>
+</body>
+</html>

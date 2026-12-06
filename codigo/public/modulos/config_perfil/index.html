@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações do perfil</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="../layout/layout.css">
+    <link rel="stylesheet" href="../layout/padrao.css">
+    <link rel="stylesheet" href="../../assets/css/config_perfil.css">
+</head>
+
+<body>
+    <header id="main-header"></header>
+
+    <main class="config-page">
+        <a class="voltar" id="linkVoltar" href="#">&larr; Voltar ao perfil</a>
+
+        <div class="config-card">
+            <!-- Coluna esquerda: foto, nome e pré-visualização -->
+            <aside class="config-left">
+                <img id="fotoPerfil" class="foto" alt="foto de perfil">
+                <button type="button" class="btn-foto" id="btnFoto">📷 Alterar foto</button>
+
+                <h2 id="nomeLateral">Seu nome</h2>
+                <p id="userLateral">@usuario</p>
+
+                <h3 class="pre-titulo">Pré-visualização</h3>
+                <div class="pre-card">
+                    <div class="pre-topo">
+                        <img id="fotoPreview" alt="">
+                        <div>
+                            <strong id="nomePreview">Seu nome</strong>
+                            <span id="userPreview">@usuario</span>
+                        </div>
+                    </div>
+                    <p id="bioPreview">Sua biografia aparecerá aqui.</p>
+                </div>
+            </aside>
+
+            <!-- Coluna direita: formulário -->
+            <form id="formPerfil" class="config-form" novalidate>
+                <h1>Editar perfil</h1>
+
+                <div class="campo">
+                    <label for="nomeUsuario">Nome de usuário <span class="obrigatorio">*</span></label>
+                    <input type="text" id="nomeUsuario" name="nome_usuario" maxlength="20" autocomplete="off"
+                        placeholder="seu_usuario" required>
+                    <small class="erro" id="erroNomeUsuario" role="alert"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="nomeExibicao">Nome de exibição</label>
+                    <input type="text" id="nomeExibicao" name="nome_exibicao" maxlength="50" autocomplete="off"
+                        placeholder="Seu nome de exibição">
+                </div>
+                <div class="campo">
+                    <label for="email">Email</label>
+                    <input type="text" id="email" name="email" maxlength="50" autocomplete="off"
+                        placeholder="Adicione um email">
+                    <small class="erro" id="erroEmail" role="alert"></small>
+                </div>
+                <div class="campo">
+                    <label for="bio">Biografia</label>
+                    <textarea id="bio" name="bio" rows="4" maxlength="300"
+                        placeholder="Conte um pouco sobre você…"></textarea>
+                    <small class="contador" id="contadorBio">0/300</small>
+                </div>
+
+                <div class="campo">
+                    <label for="github">Link do GitHub</label>
+                    <input type="url" id="github" name="github" autocomplete="off"
+                        placeholder="https://github.com/seu_usuario">
+                    <small class="erro" id="erroGithub" role="alert"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="localizacao">Localização (opcional)</label>
+                    <input type="text" id="localizacao" name="localizacao" maxlength="60" autocomplete="off"
+                        placeholder="Belo Horizonte, MG">
+                </div>
+
+                <div class="campo">
+                    <label for="linguagem">Linguagens de interesse</label>
+                    <select id="linguagem">
+                        <option value="">Selecione uma linguagem ▾</option>
+                    </select>
+                    <ul id="listaLinguagens" class="chips" aria-label="Linguagens selecionadas"></ul>
+                </div>
+
+                <p id="mensagem" class="mensagem" role="status" hidden></p>
+
+                <div class="acoes">
+                    <button type="submit" class="btn-salvar" id="btnSalvar">Salvar alterações</button>
+                    <button type="button" class="btn-limpar" id="btnLimpar">Limpar campos</button>
+                    <button type="button" class="btn-cancelar" id="btnCancelar">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </main>
+    <!-- Escolha de avatar -->
+    <dialog id="dialogAvatares" aria-labelledby="tituloAvatares">
+        <h2 id="tituloAvatares">Escolha seu avatar</h2>
+        <div id="gradeAvatares" class="grade-avatares"></div>
+        <div class="acoes">
+            <button type="button" class="btn-limpar" id="btnFecharAvatares">Fechar</button>
+        </div>
+    </dialog>
+    <footer id="main-footer"></footer>
+
+    <script src="../../assets/js/config_perfil.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="../layout/layout.js"></script>
+</body>
+
+</html>

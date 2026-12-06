@@ -1,0 +1,152 @@
+/* fundo, fonte, cor do texto e h1 vêm do ../layout/padrao.css */
+
+/* variáveis bootstrap apontando para o padrão escuro */
+:root {
+  --bs-body-font-family: var(--cr-fonte);
+  --bs-body-bg: var(--cr-fundo);
+  --bs-body-color: var(--cr-texto);
+  --bs-border-color: #94A3B8;
+  --bs-code-color: var(--cr-ciano);
+  --bs-secondary-color: var(--cr-texto-suave);
+}
+
+/* títulos das seções */
+.secao-cronometro h1 {
+  font-size: 2.5rem;
+  font-weight: bold !important;
+}
+
+.secao-formulario h2,
+.secao-historico h2 {
+  color: var(--cr-ciano);
+  font-weight: 600 !important;
+  letter-spacing: 1px;
+}
+
+.selecionar-user label,
+.campo-formulario label {
+  color: var(--cr-ciano);
+}
+
+/* --- CAIXAS (cronômetro e formulário) --- */
+.display-cronometro,
+.secao-formulario > div {
+  background-color: var(--cr-fundo-caixa);
+  border: var(--cr-borda) !important;
+  border-radius: var(--cr-raio);
+}
+
+/* cronômetro */
+.display-cronometro {
+  font-family: var(--cr-fonte);
+  letter-spacing: 4px;
+  font-variant-numeric: tabular-nums;
+  color: var(--cr-ciano);
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.6), 0 0 20px rgba(0, 255, 255, 0.4);
+}
+
+/* --- CAMPOS --- */
+.form-control,
+.form-select {
+  font-family: var(--cr-fonte);
+  color: var(--cr-texto);
+  background-color: var(--cr-fundo-escuro);
+  border: var(--cr-borda-ciano);
+  border-radius: var(--cr-raio);
+  box-shadow: var(--cr-brilho);
+}
+
+/* setinha do select em branco */
+.form-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.form-control::placeholder {
+  color: var(--cr-texto-suave);
+}
+
+.form-control:focus,
+.form-select:focus {
+  color: var(--cr-texto);
+  background-color: var(--cr-fundo-escuro);
+  border-color: var(--cr-ciano);
+  box-shadow: var(--cr-brilho-forte);
+}
+
+/* --- BOTÕES (estilo do seletor do ranking global) --- */
+.botao-iniciar,
+.botao-parar,
+.botao-enviar,
+.botao-excluir {
+  font-family: var(--cr-fonte);
+  font-weight: 600;
+  color: var(--cr-texto) !important;
+  background-color: var(--cr-fundo-escuro) !important;
+  border: var(--cr-borda-ciano) !important;
+  border-radius: var(--cr-raio);
+  box-shadow: var(--cr-brilho);
+  transition: all 0.2s ease-in-out;
+}
+
+.botao-iniciar:hover,
+.botao-parar:hover,
+.botao-enviar:hover {
+  color: var(--cr-fundo) !important;
+  background-color: var(--cr-ciano) !important;
+  box-shadow: var(--cr-brilho-forte);
+}
+
+.botao-excluir {
+  color: var(--cr-erro) !important;
+  border-color: var(--cr-erro) !important;
+  box-shadow: none;
+}
+
+.botao-excluir:hover {
+  color: var(--cr-texto) !important;
+  background-color: var(--cr-erro) !important;
+}
+
+.botao-iniciar:disabled,
+.botao-parar:disabled {
+  opacity: 0.4;
+}
+
+/* --- TABELA DO HISTÓRICO (igual à do ranking global) --- */
+.tabela-historico {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--cr-texto);
+  --bs-table-border-color: #94A3B8;
+}
+
+.tabela-historico > :not(caption) > * > * {
+  padding: 14px 20px;
+  text-align: center;
+  vertical-align: middle;
+  border-color: #94A3B8 !important;
+  border-width: 1px;
+}
+
+.tabela-historico th {
+  color: var(--cr-ciano);
+  font-weight: 600;
+  background-color: var(--cr-fundo-caixa);
+  padding: 20px;
+}
+
+.tabela-historico tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.tabela-historico tbody tr:hover > * {
+  background-color: var(--cr-hover);
+}
+
+.tabela-historico code {
+  white-space: pre-wrap;
+  color: var(--cr-ciano);
+}
+
+.mensagem-historico-vazio {
+  color: var(--cr-texto-suave);
+}

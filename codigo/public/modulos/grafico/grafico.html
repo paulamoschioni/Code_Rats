@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeRats - Gráfico de Linguagens</title>
+    <link rel="stylesheet" href="grafico.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-centralizada">CodeRats</div>
+    </header>
+
+    <main>
+        <h1>Gráfico de linguagens</h1>
+
+        <label for="seletorUsuario">Usuário:</label>
+        <select id="seletorUsuario">
+            <option value="todos">Todos os usuários</option>
+            <!-- o grafico.js adiciona uma opção para cada usuário -->
+        </select>
+
+        <p id="totalHoras"></p>
+
+        <div class="container-grafico" id="graficoLinguagens">
+            <!-- o grafico.js cria o canvas aqui dentro; css controla o tamanho do grafico-->
+        </div>
+    </main>
+            
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+    <script src="grafico.js"></script>
+</body>
+</html>

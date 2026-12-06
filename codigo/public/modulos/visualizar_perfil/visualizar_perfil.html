@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualização do perfil</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../layout/layout.css">
+    <link rel="stylesheet" href="../layout/padrao.css">
+    <link rel="stylesheet" href="../../assets/css/conquistas.css">
+    <link rel="stylesheet" href="../../assets/css/grafico.css">
+    <link rel="stylesheet" href="../../assets/css/styleHist.css">
+    <link rel="stylesheet" href="../../assets/css/visualizar_perfil.css">
+</head>
+
+<body>
+    <header id="main-header"></header>
+    <div class="top">
+        <!--<select id="user">
+            <option value="none">Selecione usuário</option>
+        </select>-->
+        <h5>Configurações</h5>
+        <a href="" class="config"><img src="../../assets/images/icones/engrenagempic.png" alt=""></a>
+    </div>
+    <section id="intro" hidden>
+        <h2>Conheça os perfis do CodeRats</h2>
+        <p>Selecione um usuário no menu acima para ver o perfil, as conquistas e o histórico de estudo.</p>
+        <p><b>AVISO: Essa página simula a visualização dos perfis do ponto de vista do usuário de ID 1 do nosso db.json
+                e representa apenas um exemplo, tendo em vista que a equipe ainda não integrou o login. Portanto,
+                considere-se logado na conta de ana_debug.</b></p>
+    </section>
+    <main>
+        <div class="left">
+            <div class="infos"></div>
+            <button class="btn"></button>
+            <div id="conquista">
+                <h1>Conquistas</h1>
+                <section>
+                    <div class="container py-3">
+                        <div id="conquistas"></div>
+
+                        <div id="descricao" class="alert alert-info fs-5 mt-4 d-none" role="alert"></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+        <div class="right">
+            <div id="grafico">
+                <h1>Gráfico de linguagens de programação</h1>
+                <section>
+                    <p id="totalHoras"></p>
+
+                    <div class="container-grafico" id="graficoLinguagens">
+                        <!-- o grafico.js cria o canvas aqui dentro; css controla o tamanho do grafico-->
+                    </div>
+                </section>
+            </div>
+            <div id="historico">
+                <h1>Histórico de sessões de estudo</h1>
+                <section class="calendario border border-dark border-2 rounded-4 p-3"
+                    aria-labelledby="titulo-mes">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <button type="button" class="botao-mes-anterior btn btn-outline-dark btn-sm"
+                            aria-label="Mês anterior">&lt;</button>
+                        <h2 id="titulo-mes" class="titulo-mes h4 mb-0" aria-live="polite">Mês</h2>
+                        <button type="button" class="botao-mes-proximo btn btn-outline-dark btn-sm"
+                            aria-label="Próximo mês">&gt;</button>
+                    </div>
+
+                    <table class="table table-borderless text-center mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col" title="Domingo">D</th>
+                                <th scope="col" title="Segunda">S</th>
+                                <th scope="col" title="Terça">T</th>
+                                <th scope="col" title="Quarta">Q</th>
+                                <th scope="col" title="Quinta">Q</th>
+                                <th scope="col" title="Sexta">S</th>
+                                <th scope="col" title="Sábado">S</th>
+                            </tr>
+                        </thead>
+                        <tbody class="corpo-calendario"></tbody>
+                    </table>
+
+                    <p class="mensagem-calendario-erro text-center mb-0 mt-2" hidden>
+                        Não foi possível carregar as sessões. O json-server está rodando?
+                    </p>
+                </section>
+            </div>
+        </div>
+    </main>
+    <footer id="main-footer"></footer>
+    <script src="../../assets/js/visualizar_perfil.js"></script>
+    <script src="../../assets/js/regras.js"></script>
+    <script src="../../assets/js/conquistas.js"></script>
+    <script src="../../assets/js/scriptHist.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+    <script src="../../assets/js/grafico.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="../layout/layout.js"></script>
+</body>
+
+</html>

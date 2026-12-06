@@ -1,0 +1,204 @@
+/* fundo, fonte, cor do texto e h1 vêm do ../../modulos/layout/padrao.css */
+*{
+    margin: 0;
+    padding:0;
+}
+p{
+    font-size: 1.2rem;
+}
+a{
+    font-size: 1.2rem;
+    color: var(--cr-texto);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+a:hover{
+    color: var(--cr-ciano);
+}
+
+/* --- SELETOR DE USUÁRIO --- */
+.top{
+    display: flex;
+    justify-content: center;
+    padding: 2%;
+}
+.top select,
+.modal-body input{
+    font-family: var(--cr-fonte);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--cr-texto);
+    background-color: var(--cr-fundo-escuro);
+    border: var(--cr-borda-ciano);
+    border-radius: var(--cr-raio);
+    padding: 8px 16px;
+    box-shadow: var(--cr-brilho);
+    outline: none;
+    transition: all 0.2s ease-in-out;
+}
+.top select:hover,
+.top select:focus,
+.modal-body input:focus{
+    box-shadow: var(--cr-brilho-forte);
+}
+
+/* --- COLUNAS: GRUPOS E AMIGOS --- */
+main{
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+}
+.left,
+.right{
+    width: 40%;
+    height: auto;
+    padding: 0 3% 5%;
+}
+h1{
+    display: flex;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+/* listas: caixa igual à tabela do ranking global */
+#grupos,
+#amigos{
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    flex-direction: column;
+    align-items: center;
+    border: var(--cr-borda);
+    border-bottom: 0;
+}
+#grupos > p,
+#amigos > p{
+    padding: 14px 20px;
+    color: var(--cr-texto-suave);
+    border-bottom: var(--cr-borda);
+    width: 100%;
+    text-align: center;
+}
+#grupos div{
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 20px;
+}
+#amigos div{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 14px 20px;
+}
+/* o social.js coloca uma borda preta inline; aqui ela vira a borda do padrão */
+#grupos[style]{
+    border-bottom-color: #94A3B8 !important;
+}
+.cada-grupo, .cada-amigo{
+    border-bottom: var(--cr-borda);
+    width: 100%;
+    transition: background-color 0.15s ease;
+}
+.cada-grupo:hover, .cada-amigo:hover{
+    background-color: var(--cr-hover);
+}
+.cada-grupo > a{
+    color: var(--cr-ciano);
+    font-weight: 600;
+}
+.cada-grupo a, p{
+    font-size: 1.1rem;
+}
+.cada-amigo a{
+    font-size: 1.1rem;
+}
+
+/* --- BOTÕES (estilo do seletor do ranking global) --- */
+.botoes{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+.botoes > button,
+.modal .btn,
+.cada-pedido button{
+    font-family: var(--cr-fonte);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--cr-texto);
+    background-color: var(--cr-fundo-escuro);
+    border: var(--cr-borda-ciano);
+    border-radius: var(--cr-raio);
+    padding: 8px 16px;
+    margin: 0;
+    box-shadow: var(--cr-brilho);
+    transition: all 0.2s ease-in-out;
+}
+.botoes > button:hover,
+.modal .btn:hover,
+.cada-pedido button:hover{
+    color: var(--cr-fundo);
+    background-color: var(--cr-ciano);
+    border-color: var(--cr-ciano);
+    box-shadow: var(--cr-brilho-forte);
+}
+
+/* --- MODAIS E PAINEL DE PEDIDOS --- */
+.modal-content,
+.offcanvas{
+    background-color: var(--cr-fundo);
+    color: var(--cr-texto);
+    border: var(--cr-borda-ciano);
+    box-shadow: var(--cr-brilho-forte);
+}
+.modal-header,
+.modal-footer,
+.offcanvas-header{
+    border-color: #94A3B8;
+}
+.modal-title,
+.offcanvas-title{
+    color: var(--cr-ciano);
+    font-weight: 600;
+}
+.btn-close{
+    filter: invert(1);
+}
+.modal-body input{
+    width: 100%;
+    margin-bottom: 8px;
+}
+.modal-footer{
+    gap: 8px;
+}
+#pedidos{
+    margin: 2%;
+    border: var(--cr-borda);
+    padding: 0;
+}
+#pedidos > p{
+    color: var(--cr-texto-suave);
+}
+.cada-pedido{
+    border-bottom: var(--cr-borda);
+    padding: 2%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.cada-pedido a{
+    font-size: 1.1rem;
+}
+.cada-pedido button{
+    padding: 4px 10px;
+    font-size: 0.9rem;
+}
+.cada-pedido button:first-of-type{
+    margin-left: auto;
+}

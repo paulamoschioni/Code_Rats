@@ -1,0 +1,229 @@
+
+
+:root {
+    /* apelidos para as variáveis do ../../modulos/layout/padrao.css */
+    --papel: var(--cr-fundo-escuro);
+    --tinta: var(--cr-texto);
+    --suave: var(--cr-texto-suave);
+    --hover: var(--cr-ciano);
+    --borda: var(--cr-borda);
+    --traco: var(--cr-raio);
+
+    --cr-ciano: #00FFFF;          /* cor de destaque */
+    --cr-borda: 1px solid #94A3B8;
+    --cr-borda-ciano: 2px solid #00FFFF;
+    --cr-raio: 6px;
+    --cr-brilho: 0 0 10px rgba(0, 255, 255, 0.2);
+    --cr-brilho-forte: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* fundo, fonte e cor do body vêm do padrao.css */
+body {
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+/* header encosta nas bordas da tela (compensa o padding do body vindo do grafico.css) */
+#main-header {
+    margin: 0 -24px;
+}
+
+#main-footer {
+    margin: auto -24px 0;
+}
+
+/* Mensagem introdutória */
+#intro {
+    max-width: 36rem;
+    margin: 4rem auto;
+    padding: 2rem;
+    text-align: center;
+    background-color: var(--cr-fundo-caixa);
+    border: var(--borda);
+    border-radius: var(--traco);
+}
+
+#intro h2 {
+    color: var(--cr-ciano);
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+#intro p {
+    color: var(--suave);
+}
+/* Seletor de usuário e ícone de ajustes */
+.top {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 1rem 2rem;
+}
+
+.top a {
+    display: flex;
+}
+
+.top img {
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: cover;
+}
+.top h5{
+    color: var(--cr-ciano);
+    font-size: small;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* Estrutura em duas colunas */
+main {
+    display: flex;
+    align-items: flex-start;
+    gap: 3rem;
+    padding: 1rem 2rem 3rem;
+}
+
+.left {
+    width: 22%;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.right {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Informações do perfil */
+.infos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.infos img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: var(--cr-borda-ciano);
+    border-radius: 50%;
+    box-shadow: var(--cr-brilho);
+    margin-bottom: 1rem;
+}
+
+.infos h1 {
+    font-size: 1.6rem;
+    text-align: left;
+    text-transform: none;
+    letter-spacing: normal;
+    margin-bottom: 0;
+}
+
+.infos p {
+    color: var(--suave);
+}
+
+/* Botão (Editar perfil / Adicionar amigo / ...) */
+.btn {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.6rem 1rem;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--tinta);
+    background: var(--papel);
+    border: var(--cr-borda-ciano);
+    border-radius: var(--traco);
+    box-shadow: var(--cr-brilho);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn:hover:not(:disabled) {
+    color: var(--cr-fundo);
+    background: var(--hover);
+    box-shadow: var(--cr-brilho-forte);
+}
+
+.btn:focus-visible {
+    outline: 2px dashed var(--tinta);
+    outline-offset: 3px;
+}
+
+.btn:disabled {
+    color: var(--suave);
+    cursor: wait;
+}
+
+/* some enquanto nenhum usuário está selecionado */
+.btn:empty {
+    display: none;
+}
+[hidden] {
+    display: none !important;
+}
+/* Blocos: título em cima, caixa com borda embaixo */
+#conquista h1,
+#grafico h1,
+#historico h1 {
+    display: block;
+    font-size: 1.2rem;
+    text-align: left;
+    margin-bottom: 0.5rem;
+}
+
+main section {
+    padding: 1rem;
+    font-size: 1rem;
+    color: var(--suave);
+    background-color: var(--cr-fundo-caixa);
+    border: var(--borda);
+    border-radius: var(--traco);
+}
+
+#conquista section {
+    min-height: 11rem;
+}
+
+#grafico section {
+    min-height: 16rem;
+}
+
+#historico section {
+    min-height: 11rem;
+}
+
+/* Telas pequenas: uma coluna só */
+@media (max-width: 800px) {
+    main {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    .left,
+    .right {
+        width: 100%;
+    }
+
+    .infos img {
+        max-width: 220px;
+    }
+}

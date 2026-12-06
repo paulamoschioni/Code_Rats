@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeRats — Cronômetro e Sessões de Estudo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="../layout/layout.css">
+    <link rel="stylesheet" href="../layout/padrao.css">
+    <link rel="stylesheet" href="styleSessoes.css">
+
+  <script src="../../assets/js/regras.js"></script>
+  <script src="scriptSessoes.js" defer></script>
+</head>
+<body>
+    <header id="main-header"></header>
+
+  <div class="container py-4">
+
+    <!-- seletor de usuário
+    <div class="selecionar-user d-flex align-items-center gap-2 mb-4">
+      <label for="selecionar-user" class="form-label mb-0">Usuário:</label>
+      <select id="selecionar-user" class="form-select w-auto"></select>
+    </div>-->
+
+    <main>
+      <div class="row g-4">
+
+        <!-- cronômetro -->
+        <section class="secao-cronometro col-12 col-lg-7" aria-labelledby="titulo-cronometro">
+          <h1 id="titulo-cronometro" class="text-center text-uppercase fw-normal mb-3">Cronômetro</h1>
+
+          <div class="display-cronometro display-1 fw-normal text-center border border-dark border-2 py-5" role="timer" aria-live="polite">
+            <span class="horas">00</span>:<span class="minutos">00</span>:<span class="segundos">00</span>
+          </div>
+
+          <div class="controles-cronometro d-grid gap-2 col-8 col-md-5 mx-auto mt-4">
+            <button type="button" class="botao-iniciar btn btn-dark">Iniciar Tempo</button>
+            <button type="button" class="botao-parar btn btn-outline-dark">Parar Tempo</button>
+          </div>
+        </section>
+
+        <!-- formulário de sessão -->
+        <section class="secao-formulario col-12 col-lg-5" aria-labelledby="titulo-formulario">
+          <div class="border border-dark border-2 p-3">
+            <h2 id="titulo-formulario" class="h4 text-center text-uppercase fw-normal mb-3">Registrar sessão de estudo</h2>
+
+            <form class="formulario-sessao d-flex flex-column gap-3">
+
+              <input type="hidden" name="duracao_minutos" class="campo-duracao-oculto">
+
+              <div class="campo-formulario">
+                <label for="linguagem" class="form-label d-block text-center fw-bold">Em qual linguagem programou?</label>
+                <select id="linguagem" name="linguagem" class="form-select" required>
+                  <option value="" selected disabled>- Selecionar -</option>
+                  <option value="javascript">JavaScript</option>
+                  <option value="python">Python</option>
+                  <option value="java">Java</option>
+                  <option value="c">C</option>
+                  <option value="cpp">C++</option>
+                  <option value="html_css">HTML/CSS</option>
+                  <option value="outra">Outra</option>
+                </select>
+              </div>
+
+              <div class="campo-formulario">
+                <label for="descricao" class="form-label d-block text-center fw-bold">Conte sobre o trabalho que fez! (Opcional)</label>
+                <textarea id="descricao" name="descricao" class="form-control" rows="4" maxlength="255" placeholder="Digite aqui..."></textarea>
+              </div>
+
+              <div class="campo-formulario">
+                <label for="trecho_codigo" class="form-label d-block text-center fw-bold">Compartilhe seu código! (Opcional)</label>
+                <textarea id="trecho_codigo" name="trecho_codigo" class="form-control" rows="6" placeholder="Cole seu código aqui..."></textarea>
+              </div>
+
+              <button type="submit" class="botao-enviar btn btn-dark align-self-center px-4">ENVIAR</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- histórico sessões de estudo -->
+        <section class="secao-historico col-12" aria-labelledby="titulo-historico">
+          <h2 id="titulo-historico" class="h4 text-center text-uppercase fw-normal mb-3">Histórico de sessões</h2>
+
+          <div class="table-responsive">
+            <table class="tabela-historico table table-bordered border-dark">
+              <thead>
+                <tr>
+                  <th scope="col">Data</th>
+                  <th scope="col">Duração</th>
+                  <th scope="col">Linguagem</th>
+                  <th scope="col">Descrição</th>
+                  <th scope="col">Código</th>
+                  <th scope="col">Excluir</th>
+                </tr>
+              </thead>
+              <tbody class="corpo-tabela-historico"></tbody>
+            </table>
+          </div>
+
+          <p class="mensagem-historico-vazio text-center mt-3" hidden>Nenhuma sessão registrada ainda.</p>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+    <footer id="main-footer"></footer>
+  
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="../layout/layout.js"></script>
+</body>
+</html>

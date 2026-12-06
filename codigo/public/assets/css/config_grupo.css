@@ -1,0 +1,217 @@
+/* Complementa o config_perfil.css (carregado antes) */
+
+.config-left {
+    align-items: stretch;
+}
+
+.config-left h2 {
+    margin-top: 0;
+    font-size: 1.8rem;
+    text-align: left;
+}
+
+.config-left > p {
+    text-align: left;
+}
+
+.config-left .pre-titulo {
+    margin-top: 2rem;
+}
+
+/* Resumo */
+.resumo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.resumo div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.resumo dt {
+    color: var(--suave);
+    font-weight: 400;
+}
+
+.resumo dd {
+    text-align: right;
+    font-weight: 600;
+}
+
+/* Zona de perigo */
+.zona-perigo {
+    margin-top: 2rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--perigo);
+    border-radius: var(--traco);
+}
+
+.zona-perigo h3 {
+    margin-bottom: 0.4rem;
+    font-size: 1.1rem;
+    color: var(--perigo);
+}
+
+.zona-perigo p {
+    margin-bottom: 1rem;
+    color: var(--suave);
+}
+
+.btn-apagar {
+    width: 100%;
+    min-height: 3rem;
+    font: inherit;
+    font-weight: 600;
+    color: #000;
+    background: var(--perigo);
+    border: 2px solid var(--perigo);
+    border-radius: var(--traco);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-apagar:hover {
+    box-shadow: 0 0 15px rgba(255, 90, 90, 0.5);
+}
+
+.dica {
+    margin-top: 0.3rem;
+    color: var(--suave);
+}
+
+.campo select {
+    appearance: auto;
+}
+
+/* Participantes */
+.participantes {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: var(--cr-borda);
+}
+
+.participantes h2 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.lista-participantes {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.participante {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.7rem 1rem;
+    background: #0F172A;
+    border: var(--cr-borda);
+    border-radius: var(--traco);
+}
+
+.participante img {
+    width: 3rem;
+    height: 3rem;
+    object-fit: cover;
+    border: 2px solid var(--cr-ciano);
+    border-radius: 50%;
+    background: var(--papel);
+}
+
+.participante .info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.participante .info strong,
+.participante .info span {
+    overflow-wrap: anywhere;
+}
+
+.participante .info span {
+    color: var(--suave);
+    font-size: 0.95rem;
+}
+
+.selo-lider {
+    padding: 0.2rem 0.8rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--cr-ciano);
+    border: var(--cr-borda-ciano);
+    border-radius: 999px;
+}
+
+.btn-remover {
+    padding: 0.4rem 1rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--perigo);
+    background: #000;
+    border: 2px solid var(--perigo);
+    border-radius: var(--traco);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-remover:hover {
+    color: #000;
+    background: var(--perigo);
+}
+
+.btn-remover:focus-visible,
+.btn-apagar:focus-visible {
+    outline: 2px dashed var(--tinta);
+    outline-offset: 3px;
+}
+
+.vazio {
+    margin-top: 0.8rem;
+    color: var(--suave);
+}
+
+/* Diálogo de confirmação */
+#dialogConfirma {
+    width: min(92vw, 30rem);
+    margin: auto;
+    padding: 1.6rem;
+    color: var(--tinta);
+    background: var(--caixa);
+    border: var(--cr-borda-ciano);
+    border-radius: var(--traco);
+    box-shadow: var(--cr-brilho-forte);
+}
+
+#dialogConfirma::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+#dialogConfirma h2 {
+    margin-bottom: 0.6rem;
+    font-size: 1.4rem;
+}
+
+#dialogConfirma p {
+    margin-bottom: 1rem;
+    color: var(--suave);
+}
+
+#dialogConfirma .acoes {
+    margin-top: 1rem;
+}
+
+
+@media (max-width: 900px) {
+    .participante {
+        flex-wrap: wrap;
+    }
+}

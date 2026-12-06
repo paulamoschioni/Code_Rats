@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações do grupo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="../layout/layout.css">
+    <link rel="stylesheet" href="../layout/padrao.css">
+    <!-- reaproveita a base visual da página de configurações do perfil -->
+    <link rel="stylesheet" href="../../assets/css/config_perfil.css">
+    <link rel="stylesheet" href="../../assets/css/config_grupo.css">
+</head>
+
+<body>
+    <header id="main-header"></header>
+
+    <main class="config-page">
+        <a class="voltar" id="linkVoltar" href="#">&larr; Voltar ao grupo</a>
+
+        <div class="config-card">
+            <!-- Coluna esquerda: resumo do grupo e zona de perigo -->
+            <aside class="config-left">
+                <h2 id="nomeLateral">Grupo</h2>
+                <p id="liderLateral">Líder: —</p>
+
+                <h3 class="pre-titulo">Resumo</h3>
+                <dl class="pre-card resumo">
+                    <div><dt>ID do grupo</dt><dd id="resId">—</dd></div>
+                    <div><dt>Criado em</dt><dd id="resCriacao">—</dd></div>
+                    <div><dt>Termina em</dt><dd id="resFim">—</dd></div>
+                    <div><dt>Duração</dt><dd id="resDuracao">—</dd></div>
+                    <div><dt>Participantes</dt><dd id="resMembros">—</dd></div>
+                    <div><dt>Ranking</dt><dd id="resRanking">—</dd></div>
+                </dl>
+
+                <div class="zona-perigo">
+                    <h3>Apagar grupo</h3>
+                    <p>Remove o grupo e todos os vínculos dos participantes. Essa ação não pode ser desfeita.</p>
+                    <button type="button" class="btn-apagar" id="btnApagar">Apagar grupo</button>
+                </div>
+            </aside>
+
+            <!-- Coluna direita: formulário e participantes -->
+            <div class="config-form">
+                <h1>Editar grupo</h1>
+
+                <form id="formGrupo" novalidate>
+                    <div class="campo">
+                        <label for="nomeGrupo">Nome do grupo <span class="obrigatorio">*</span></label>
+                        <input type="text" id="nomeGrupo" name="nome" maxlength="40" autocomplete="off"
+                            placeholder="Nome do grupo" required>
+                        <small class="erro" id="erroNome" role="alert"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="duracao">Duração (dias)</label>
+                        <input type="number" id="duracao" name="duracao_dias" min="1" step="1" inputmode="numeric">
+                        <small class="dica" id="dicaDuracao"></small>
+                        <small class="erro" id="erroDuracao" role="alert"></small>
+                    </div>
+
+
+                    <p id="mensagem" class="mensagem" role="status" hidden></p>
+
+                    <div class="acoes">
+                        <button type="submit" class="btn-salvar" id="btnSalvar">Salvar alterações</button>
+                        <button type="button" class="btn-cancelar" id="btnCancelar">Cancelar</button>
+                    </div>
+                </form>
+
+                <section class="participantes" aria-labelledby="tituloParticipantes">
+                    <h2 id="tituloParticipantes">Participantes</h2>
+                    <ul id="listaParticipantes" class="lista-participantes"></ul>
+                    <p id="semParticipantes" class="vazio" hidden>Ainda não há outros participantes no grupo.</p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Diálogo de confirmação (remover participante / apagar grupo) -->
+    <dialog id="dialogConfirma">
+        <form method="dialog" id="formConfirma">
+            <h2 id="confirmaTitulo"></h2>
+            <p id="confirmaTexto"></p>
+            <div class="campo" id="confirmaCampo" hidden>
+                <label for="confirmaInput" id="confirmaRotulo"></label>
+                <input type="text" id="confirmaInput" autocomplete="off">
+            </div>
+            <div class="acoes">
+                <button type="submit" value="ok" class="btn-cancelar" id="confirmaOk">Confirmar</button>
+                <button type="button" class="btn-limpar" id="confirmaCancela">Voltar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer id="main-footer"></footer>
+
+    <script src="../../assets/js/config_grupo.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="../layout/layout.js"></script>
+</body>
+
+</html>

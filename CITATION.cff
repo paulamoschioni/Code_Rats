@@ -1,0 +1,41 @@
+cff-version: 1.0.1
+message: Please cite this software using these metadata.
+# title: [SIGLA/Nome] + descricao curta (ate 80 caracteres)
+title: "Code Rats - Plataforma de apoio e motivação ao estudo de programação"
+# abstract: Descricao completa do projeto (ate 500 caracteres)
+abstract: "Plataforma web para programadores com falta de motivação para estudar e programar. Permite registrar sessões de estudo, visualizar progresso, celebrar conquistas e usar ranking cooperativo e feed de comunidade, incentivando constância na rotina de estudos. Front-end em HTML, CSS e JavaScript hospedado em ambiente web público."
+# Adicione ou remova autores conforme a composicao da equipe.
+# Para cada integrante, preencha family-names com o sobrenome e given-names com os demais nomes.
+# Mantenha os professores como autores quando essa for a orientacao da disciplina.
+authors:
+  - family-names: Morgado Ferreira 
+    given-names: Laura 
+  - family-names: Vieira Sá Dantas
+    given-names: Luana 
+  - family-names: Delfino Reis
+    given-names: Luisa Antonella 
+  - family-names: Nassif Salles Campolina
+    given-names: Matheus 
+  - family-names: Silveira Dornas Oliveira
+    given-names: Matheus 
+  - family-names: Moschioni Infante Vieira
+    given-names: Paula 
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Nepomuceno Curto
+    given-names: Hayala 
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Carneiro Aramuni
+    given-names: João Paulo 
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Vieira Carneiro
+    given-names: Rommel 
+keywords:
+  - motivação para estudo de programação
+  - gamificação educacional
+repository-code: https://github.com/ICEI-PUC-Minas-CC-TI/plu-cc-2026-2-ti2-4354100-plu-cc-2026-2-ti2-4354100-group-8.git
+license: CC-BY-4.0
+version: 1.0.0
+date-released: 2026-09-09

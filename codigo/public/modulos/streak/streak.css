@@ -1,0 +1,11 @@
+#fogo{
+    width: 500px;
+    filter: grayscale(100%);
+    opacity: 0.4;
+    transition: all 0.3s ease;
+}
+
+#fogo.aceso{
+    filter: grayscale(0%);
+    opacity: 1;
+}
