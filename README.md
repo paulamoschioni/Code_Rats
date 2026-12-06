@@ -122,12 +122,9 @@ Mais detalhes sobre o código estão em [codigo/README.md](codigo/README.md).
   </tr>
 </table>
 
-**Professores:** Hayala Nepomuceno Curto · João Paulo Carneiro Aramuni · Rommel Vieira Carneiro
 
 ##  Licença
 
 Distribuído sob a licença [Creative Commons Attribution 4.0](LICENSE).
 
-<p align="center">
-  <sub>Feito com 🧀 e muito café pela equipe CodeRats · PUC Minas · 2026</sub>
-</p>
+
